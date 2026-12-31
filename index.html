@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100a20"><meta name="description" content="A New Year 2027 surprise for Sinchu, made with love by Jessi.">
+<title>Happy New Year 2027, Sinchu</title>
+<style>
+:root{color-scheme:dark;--cream:#fff6eb;--rose:#f2b5cc;--dim:#c3afc6;--border:rgba(252,224,246,.22)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d0920;color:var(--cream);font-family:Georgia,'Times New Roman',serif}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #ffd9e7;outline-offset:5px}button:disabled{opacity:.5;cursor:wait}
+#world,#world canvas,#fallback{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#world{background:radial-gradient(ellipse at 48% 58%,#382044 0%,#160e2b 40%,#080619 78%)}
+#fallback{display:none;object-fit:cover;opacity:.7;filter:brightness(.8);object-position:center 32%}
+#veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 52% 50%,transparent 33%,rgba(8,4,18,.32) 78%,rgba(8,4,18,.7));z-index:1}
+#veil:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,4,18,.52),transparent 24%,transparent 68%,rgba(8,4,18,.72))}
+#ui{position:fixed;z-index:2;inset:0;pointer-events:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;position:absolute;top:0;left:0;right:0;padding:max(22px,env(safe-area-inset-top)) clamp(18px,4.2vw,56px) 16px;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;text-transform:uppercase;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.24em;color:#f3d7e4}.brand .bloom{font-size:25px;color:#ffc5de;line-height:1;text-shadow:0 0 20px #fe89bc}.tools{display:flex;gap:9px;pointer-events:auto}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:rgba(24,14,38,.5);border:1px solid var(--border);display:grid;place-items:center;backdrop-filter:blur(12px);transition:background .25s,border-color .25s,transform .25s}.iconbtn:hover{background:#452743;border-color:#f5b1d4;transform:translateY(-2px)}.iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.iconbtn[aria-pressed=true]{color:#ffd0ea;border-color:#d988b8;background:#47263f}
+#intro{position:absolute;top:11.8%;left:0;right:0;margin:auto;text-align:center;width:min(92%,730px);text-shadow:0 2px 26px #0c061d;transition:opacity .8s,transform 1s}
+.eyebrow{font:600 11px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.36em;color:#f3bed7;display:flex;align-items:center;justify-content:center;gap:14px}.eyebrow:before,.eyebrow:after{content:'';height:1px;width:30px;background:linear-gradient(90deg,transparent,#e6a4ca)}.eyebrow:after{transform:rotate(180deg)}
+h1{font-size:clamp(52px,7.3vw,106px);font-weight:400;letter-spacing:-.065em;line-height:.92;margin:14px 0 13px}h1 em{font-weight:400;color:#ffcae0;font-style:italic}p{margin:0;}
+.intro-copy{font-size:clamp(17px,2.1vw,23px);font-style:italic;color:#f1d8e5;line-height:1.4}
+#entry{position:absolute;bottom:max(70px,calc(env(safe-area-inset-bottom) + 54px));left:0;right:0;text-align:center;transition:opacity .7s,transform .8s}
+.primary{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:15px 32px;border:1px solid rgba(255,218,235,.65);border-radius:99px;background:linear-gradient(130deg,#fbdcec,#d885b6);box-shadow:0 0 32px rgba(242,141,195,.29),inset 0 1px 0 #fff5;color:#3b1e3c;font:650 14px/1.2 system-ui,sans-serif;letter-spacing:.015em;transition:transform .3s,box-shadow .3s}.primary:hover{transform:translateY(-3px);box-shadow:0 0 46px #f6a1ce66}.primary .flower{font-size:20px;line-height:1}
+.hint{margin-top:11px;font:12px/1.4 system-ui,sans-serif;color:#ccb4ce;letter-spacing:.045em}
+#story{position:absolute;top:13%;left:50%;transform:translate(-50%,0);width:min(90%,650px);text-align:center;opacity:0;transition:opacity .7s;text-shadow:0 2px 25px #090413}
+#story h2{margin:10px 0 0;font-weight:400;font-size:clamp(28px,4.5vw,57px);letter-spacing:-.04em;line-height:1.07}
+#final{position:absolute;top:50%;left:clamp(28px,7vw,112px);transform:translateY(-50%) translateX(-15px);max-width:min(40%,460px);opacity:0;transition:opacity 1.6s,transform 1.6s;text-shadow:0 3px 36px #080413}
+#final .eyebrow{justify-content:flex-start;letter-spacing:.22em}#final .eyebrow:after{display:none}
+#final h2{font-size:clamp(35px,4.9vw,73px);line-height:1.02;letter-spacing:-.05em;font-weight:400;margin:15px 0;color:#fff3ed}
+#final h2 em{color:#ffbedc;font-weight:400}
+#final .signature{font-style:italic;color:#f1c3d8;font-size:19px;margin:20px 0}
+.final-actions{display:flex;gap:10px;flex-wrap:wrap;pointer-events:none}.small{border:1px solid var(--border);background:rgba(35,19,49,.65);border-radius:99px;padding:10px 15px;font:600 13px system-ui,sans-serif;backdrop-filter:blur(12px);transition:background .2s}.small:hover{background:#5b3256}
+#footer{position:absolute;bottom:0;left:0;right:0;padding:10px clamp(18px,4.2vw,56px) max(15px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:16px;color:#b69ebf;font:11px/1.5 system-ui,sans-serif}
+#timeline{opacity:0;position:absolute;bottom:max(55px,calc(env(safe-area-inset-bottom) + 47px));left:50%;width:min(84vw,470px);transform:translateX(-50%);transition:opacity .6s;display:flex;align-items:center;flex-direction:column;gap:12px}
+.track{height:2px;width:100%;background:#f4d1ec2b;position:relative;overflow:hidden}.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a86eb2,#ffd6df);box-shadow:0 0 12px #f9b7dc;transition:width .15s linear}
+.timeline-row{width:100%;display:flex;align-items:center;justify-content:space-between;font:10px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:#e8cadf}.skip{pointer-events:auto;padding:4px 0;border:0;background:none;color:#ffd9eb;text-transform:none;letter-spacing:0;font:600 12px system-ui,sans-serif}.skip:hover{text-decoration:underline}
+#portraitDialog{border:1px solid #b481ad55;background:#120d21;color:#fff2f5;width:min(90vw,450px);padding:10px;border-radius:18px;box-shadow:0 0 60px #b45a9950;position:fixed;margin:auto}#portraitDialog::backdrop{background:#080515d9;backdrop-filter:blur(9px)}#portraitDialog img{display:block;width:100%;max-height:76vh;object-fit:contain;border-radius:12px}#closePhoto{position:absolute;top:18px;right:18px;pointer-events:auto}#portraitDialog p{text-align:center;font-style:italic;padding:13px}
+#loading{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font:12px system-ui;color:#f4b9d4;white-space:nowrap}
+#ui.playing #intro,#ui.playing #entry,#ui.revealed #intro,#ui.revealed #entry{opacity:0;transform:translateY(12px);pointer-events:none}#ui.playing #entry button,#ui.revealed #entry button{pointer-events:none}
+#ui.playing #story,#ui.playing #timeline{opacity:1}
+#ui.revealed #final{opacity:1;transform:translateY(-50%) translateX(0)}#ui.revealed .final-actions{pointer-events:auto}
+#ui.revealed #story,#ui.revealed #timeline{opacity:0;visibility:hidden}#ui.playing #intro,#ui.playing #entry,#ui.revealed #intro,#ui.revealed #entry{visibility:hidden}#ui:not(.revealed) #final,#ui:not(.playing) #timeline,#ui:not(.playing) #story{visibility:hidden}
+#ui .replay{display:none}#ui.playing .replay,#ui.revealed .replay{display:grid}
+#audioNote{display:none}
+@media(max-width:720px){.topbar{padding-top:max(15px,env(safe-area-inset-top));padding-left:16px;padding-right:16px}.brand{font-size:10px;letter-spacing:.15em}.brand .bloom{font-size:22px}.tools{gap:6px}.iconbtn{width:40px;height:40px}
+#intro{top:15%;width:95%}h1{font-size:clamp(51px,13vw,77px);margin:10px 0}.intro-copy{font-size:17px;max-width:300px;margin:auto}.eyebrow{font-size:10px;letter-spacing:.22em}
+#entry{bottom:max(82px,calc(env(safe-area-inset-bottom) + 65px))}.primary{padding:15px 26px}#story{top:13%;width:87%}#story h2{font-size:35px}
+#final{top:auto;bottom:max(62px,calc(env(safe-area-inset-bottom) + 45px));left:15px;right:15px;text-align:center;max-width:none;transform:translateY(12px)}#ui.revealed #final{transform:translateY(0)}#final .eyebrow{justify-content:center;font-size:9px}#final .eyebrow:after{display:block}#final h2{font-size:clamp(28px,7.5vw,44px);margin:7px auto 0;max-width:430px}#final .signature{font-size:15px;margin:10px 0 12px}.final-actions{justify-content:center}.small{font-size:12px;padding:9px 13px}
+#footer{font-size:10px;justify-content:center;text-align:center}#footer .right{display:none}#timeline{bottom:max(66px,calc(env(safe-area-inset-bottom) + 50px))}.timeline-row{font-size:9px}
+}
+@media(max-height:550px) and (min-width:721px){#intro{top:13%}h1{font-size:56px}.intro-copy{font-size:16px}#entry{bottom:51px}#final h2{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.15s!important}}
+</style>
+</head>
+<body>
+<div id="world" aria-hidden="true"></div><img id="fallback" src="./portrait.webp" alt=""><div id="veil"></div>
+<div id="ui">
+<header class="topbar"><div class="brand"><span class="bloom">✿</span><span>A garden for Sinchu</span></div><div class="tools">
+<button id="music" class="iconbtn" aria-label="Turn music on" aria-pressed="false" title="Music"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg></button>
+<button id="replay" class="iconbtn replay" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7"/></svg></button>
+<button id="full" class="iconbtn" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+</div></header>
+<section id="intro"><div class="eyebrow">A New Year surprise · 2027</div><h1>For <em>Sinchu.</em></h1><p class="intro-copy">May this new year bloom with beautiful moments.</p></section>
+<div id="entry"><button class="primary" id="begin" disabled><span class="flower">✿</span><span id="beginText">Preparing your garden…</span></button><p class="hint" id="entryHint">A little New Year magic, made with love.</p></div>
+<section id="story" aria-live="polite"><div class="eyebrow" id="chapter">Under the same sky</div><h2 id="storyText">Every flower holds a little light.</h2></section>
+<section id="final"><div class="eyebrow">Happy New Year 2027, Sinchu ♡</div><h2>Even among a thousand flowers, <em>I'd still choose you, Sinchu.</em></h2><p class="signature">Made with love, Jessi ♡</p><div class="final-actions"><button class="small" id="photoBtn">See your photo</button><button class="small" id="again">Watch again</button></div></section>
+<div id="timeline"><div class="timeline-row"><span id="chapterLabel">The garden awakens</span><button class="skip" id="skip">Skip to reveal</button></div><div class="track" role="progressbar" aria-label="Garden reveal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div></div>
+<footer id="footer" style="justify-content:flex-end"><div class="right" id="footerRight">A New Year surprise for you</div></footer>
+</div>
+<dialog id="portraitDialog"><button class="iconbtn" id="closePhoto" aria-label="Close photograph"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img src="./portrait.webp" alt="Sinchu wearing a pink flower in her hair"><p>My favorite flower. Happy New Year! ♡</p></dialog>
+<audio id="soundtrack" src="./garden.mp3" preload="none" loop></audio>
+<script type="module" src="./garden.js"></script>
+<script>setTimeout(()=>{if(document.getElementById('begin').disabled){document.getElementById('begin').disabled=false;document.getElementById('beginText').textContent='Open your garden';document.getElementById('begin').addEventListener('click',()=>{document.getElementById('fallback').style.display='block';document.getElementById('ui').className='revealed'})}},12000)</script>
+</body></html>
